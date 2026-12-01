@@ -1,0 +1,87 @@
+# Spring Initializr
+HELP.md
+
+# Maven and Java build output
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.hprof
+hs_err_pid*
+replay_pid*
+.flattened-pom.xml
+dependency-reduced-pom.xml
+pom.xml.releaseBackup
+release.properties
+*.versionsBackup
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.direnv/
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-private.properties
+settings.xml
+toolchains.xml
+.pgpass
+pgpass.conf
+docker-compose.override.yml
+compose.override.yml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local IDE and tool state
+/.*/
+!/.mvn/
+!/.mvn/wrapper/
+!/.mvn/wrapper/maven-wrapper.properties
+*.iws
+*.iml
+*.ipr
+*.code-workspace
+out/
+bin/
+
+# Temporary files and logs
+tmp/
+temp/
+logs/
+*.log
+*.tmp
+*.swp
+*~
+
+# Test and analysis output
+jacoco.exec
+coverage/
+.scannerwork/
+
+# Local database data and backups
+pgdata/
+postgres-data/
+backups/
+*.backup
+*.dump
+*.bak
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# Allow generated build folders only when they are intentionally inside sources
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
