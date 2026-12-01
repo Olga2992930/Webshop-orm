@@ -44,6 +44,8 @@ compose.override.yml
 !/.mvn/
 !/.mvn/wrapper/
 !/.mvn/wrapper/maven-wrapper.properties
+!/.env.example
+!/.env.*.example
 *.iws
 *.iml
 *.ipr

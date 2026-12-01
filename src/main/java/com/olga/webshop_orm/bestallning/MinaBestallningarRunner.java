@@ -9,6 +9,9 @@ import java.util.List;
 @Component
 public class MinaBestallningarRunner implements CommandLineRunner {
 
+    private static final String FUNKTION_ARGUMENT = "--funktion=";
+    private static final String MINA_BESTALLNINGAR = "mina-bestallningar";
+    private static final String NY_BESTALLNING = "ny-bestallning";
     private static final String KUND_ID_ARGUMENT = "--kund-id=";
 
     private final BestallningService bestallningService;
@@ -19,6 +22,20 @@ public class MinaBestallningarRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        String funktion = lasArgument(args, FUNKTION_ARGUMENT);
+        if (NY_BESTALLNING.equals(funktion)) {
+            return;
+        }
+        if (funktion != null && !MINA_BESTALLNINGAR.equals(funktion)) {
+            System.out.printf(
+                    "Okänd funktion: %s. Använd %s eller %s.%n",
+                    funktion,
+                    MINA_BESTALLNINGAR,
+                    NY_BESTALLNING
+            );
+            return;
+        }
+
         Integer kundId = lasKundId(args);
         if (kundId == null) {
             return;
@@ -45,18 +62,18 @@ public class MinaBestallningarRunner implements CommandLineRunner {
     }
 
     private Integer lasKundId(String[] args) {
-        String argument = Arrays.stream(args)
-                .filter(arg -> arg.startsWith(KUND_ID_ARGUMENT))
-                .findFirst()
-                .orElse(null);
+        String argument = lasArgument(args, KUND_ID_ARGUMENT);
 
         if (argument == null) {
-            System.out.println("Ange kund-id som programargument, till exempel: --kund-id=1");
+            System.out.println(
+                    "Ange kund-id som programargument, till exempel: "
+                            + "--funktion=mina-bestallningar --kund-id=1"
+            );
             return null;
         }
 
         try {
-            int kundId = Integer.parseInt(argument.substring(KUND_ID_ARGUMENT.length()));
+            int kundId = Integer.parseInt(argument);
             if (kundId <= 0) {
                 System.out.println("Kund-id måste vara ett positivt heltal.");
                 return null;
@@ -66,5 +83,13 @@ public class MinaBestallningarRunner implements CommandLineRunner {
             System.out.println("Kund-id måste vara ett positivt heltal.");
             return null;
         }
+    }
+
+    private String lasArgument(String[] args, String prefix) {
+        return Arrays.stream(args)
+                .filter(arg -> arg.startsWith(prefix))
+                .map(arg -> arg.substring(prefix.length()))
+                .findFirst()
+                .orElse(null);
     }
 }
